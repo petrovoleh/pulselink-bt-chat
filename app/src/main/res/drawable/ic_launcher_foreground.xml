@@ -4,31 +4,18 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Original PulseLink Brand Icon: Chat Bubble + Radio Wave Arcs + Pulse Node (100% Trademark-Safe) -->
-    <!-- Chat Bubble Body -->
+    <!-- Inverted Split Speech Bubble + Tail (#10) -->
     <path
-        android:fillColor="#14B8A6"
-        android:pathData="M30,34 C30,29.58 33.58,26 38,26 L70,26 C74.42,26 78,29.58 78,34 L78,60 C78,64.42 74.42,68 70,68 L48,68 L35,79 L35,68 L34,68 C31.79,68 30,66.21 30,64 Z" />
-
-    <!-- Inner ECG / Radio Pulse Waveform inside the Chat Bubble -->
+        android:fillColor="#0C364C"
+        android:pathData="M54,23 A29,29 0 0,0 25,52 A29,29 0 0,0 29.8,68.1 L23.5,81.5 L39.5,76.8 A29,29 0 0,0 54,81 Z" />
+    <path
+        android:fillColor="#10D9A5"
+        android:pathData="M54,23 A29,29 0 0,1 83,52 A29,29 0 0,1 54,81 Z" />
+    <!-- Crisp White Horizontal Pulse Wave -->
     <path
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="3.8"
+        android:strokeWidth="4.2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M37,48 L45,48 L49,37 L55,58 L60,43 L64,48 L71,48" />
-
-    <!-- Top-Right Radio Wave Arc 1 -->
-    <path
-        android:strokeColor="#38BDF8"
-        android:strokeWidth="2.8"
-        android:strokeLineCap="round"
-        android:pathData="M74,21 A14,14 0 0,1 85,32" />
-
-    <!-- Top-Right Radio Wave Arc 2 -->
-    <path
-        android:strokeColor="#38BDF8"
-        android:strokeWidth="2.5"
-        android:strokeLineCap="round"
-        android:pathData="M77,15 A22,22 0 0,1 91,29" />
+        android:pathData="M0,52 L33.5,52 L39.4,45 L47,64.4 L54.5,35.3 L62.1,63.3 L68.6,47.1 L74,52 L108,52" />
 </vector>
