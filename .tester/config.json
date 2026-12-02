@@ -1,0 +1,32 @@
+{
+  "branch": "test/full-app-audit",
+  "test_location": "app/src/test/java/com/pulsegram/btchat/ & app/src/androidTest/java/com/pulsegram/btchat/",
+  "test_framework": "JUnit 4 + Kotlin Coroutines Test + Robolectric + Compose UI Test",
+  "feature": "Full app audit (PacketCodec, CryptoManager, DatabaseHelper, UltraImageCompressor, Models, ViewModel, UI & AdMob banner)",
+  "created_at": "2026-12-02T11:25:00+02:00",
+  "plan_approved": true,
+  "last_execution": "2026-12-02T11:34:41+02:00",
+  "total_tests": 39,
+  "passed": 37,
+  "failed": 0,
+  "skipped": 2,
+  "test_files_written": [
+    "app/src/test/java/com/pulsegram/btchat/bluetooth/PulsePacketCodecTest.kt",
+    "app/src/test/java/com/pulsegram/btchat/crypto/PulseCryptoManagerTest.kt",
+    "app/src/test/java/com/pulsegram/btchat/data/PulseDatabaseHelperTest.kt",
+    "app/src/test/java/com/pulsegram/btchat/util/UltraImageCompressorTest.kt",
+    "app/src/test/java/com/pulsegram/btchat/model/PulseModelsTest.kt",
+    "app/src/test/java/com/pulsegram/btchat/ui/PulseViewModelTest.kt",
+    "app/src/androidTest/java/com/pulsegram/btchat/ui/PulsegramScreensTest.kt"
+  ],
+  "source_files": [
+    "app/src/main/java/com/pulsegram/btchat/bluetooth/PulsePacketCodec.kt",
+    "app/src/main/java/com/pulsegram/btchat/crypto/PulseCryptoManager.kt",
+    "app/src/main/java/com/pulsegram/btchat/data/PulseDatabaseHelper.kt",
+    "app/src/main/java/com/pulsegram/btchat/util/UltraImageCompressor.kt",
+    "app/src/main/java/com/pulsegram/btchat/model/PulseModels.kt",
+    "app/src/main/java/com/pulsegram/btchat/ui/PulseViewModel.kt",
+    "app/src/main/java/com/pulsegram/btchat/ui/PulsegramScreens.kt",
+    "app/src/main/java/com/pulsegram/btchat/bluetooth/PulseRadioEngine.kt"
+  ]
+}
