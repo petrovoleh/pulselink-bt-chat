@@ -121,7 +121,7 @@ class PulseCryptoManager(context: Context) {
 
         return runCatching {
             val raw = Base64.decode(payload.removePrefix(ENC_PREFIX), Base64.NO_WRAP)
-            if (raw.size <= GCM_IV_LEN + 12) return Pair("🔒 Пошкоджений шифротекст", true)
+            if (raw.size < GCM_IV_LEN + 12) return Pair("🔒 Пошкоджений шифротекст", true)
             val iv = raw.copyOfRange(0, GCM_IV_LEN)
             val cipherBytes = raw.copyOfRange(GCM_IV_LEN, raw.size)
 

@@ -55,7 +55,6 @@ class PulseCryptoManagerTest {
         assertEquals(plaintext, decrypted)
     }
 
-    @org.junit.Ignore("FIXME: Source bug — decryptFromPeer rejects 0-byte encrypted plaintext because it checks raw.size <= GCM_IV_LEN + 12 instead of <")
     @Test
     fun encryptAndDecryptEmptyString() {
         val peerA = PulseCryptoManager(contextA)

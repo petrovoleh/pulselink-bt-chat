@@ -45,7 +45,6 @@ class UltraImageCompressorTest {
         assertNull(UltraImageCompressor.decodePayloadToBitmap("NOT_A_PHOTO:1234"))
     }
 
-    @org.junit.Ignore("FIXME: Source bug — decodePayloadToBitmap checks payload.startsWith(BIN_PHOTO_PREFIX) without trimStart(), unlike isPhotoPayload")
     @Test
     fun decodeImgbWithLeadingWhitespace() {
         val bmp = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888)

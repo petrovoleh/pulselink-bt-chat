@@ -123,10 +123,11 @@ object UltraImageCompressor {
         }
 
         val bitmap = runCatching {
-            val rawBytes = if (payload.startsWith(BIN_PHOTO_PREFIX)) {
-                payload.substring(BIN_PHOTO_PREFIX.length).toByteArray(StandardCharsets.ISO_8859_1)
+            val trimmedPayload = payload.trimStart()
+            val rawBytes = if (trimmedPayload.startsWith(BIN_PHOTO_PREFIX)) {
+                trimmedPayload.substring(BIN_PHOTO_PREFIX.length).toByteArray(StandardCharsets.ISO_8859_1)
             } else {
-                val rawB64 = payload.trim().substring(PHOTO_PREFIX.length).trim()
+                val rawB64 = trimmedPayload.trim().substring(PHOTO_PREFIX.length).trim()
                 if (rawB64.isEmpty()) return null
                 val cleanB64 = buildString(rawB64.length + 4) {
                     for (ch in rawB64) {

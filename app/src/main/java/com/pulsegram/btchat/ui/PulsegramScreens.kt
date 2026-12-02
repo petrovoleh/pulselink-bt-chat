@@ -82,6 +82,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -100,14 +101,22 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
 import com.pulsegram.btchat.bluetooth.PulsePacketCodec
 import com.pulsegram.btchat.model.BtPhyMode
 import com.pulsegram.btchat.model.ChatMessage
@@ -2081,8 +2090,22 @@ private fun RadioAndEnergySettingsTab(
     var showPanicWipeConfirm by remember { mutableStateOf(false) }
 
     val powerManager = remember { context.getSystemService(Context.POWER_SERVICE) as? PowerManager }
-    val isBatteryExempt = remember {
-        runCatching { powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true }.getOrDefault(false)
+    var isBatteryExempt by remember {
+        mutableStateOf(
+            runCatching { powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true }.getOrDefault(false)
+        )
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, powerManager) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                isBatteryExempt = runCatching {
+                    powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true
+                }.getOrDefault(false)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     LazyColumn(
@@ -2384,6 +2407,11 @@ private fun RadioAndEnergySettingsTab(
                 }
             }
         }
+
+        // 7. Subtle AdMob Banner at the bottom of the Settings tab
+        item {
+            SettingsAdBannerCard()
+        }
     }
 
     if (showNicknameDialog) {
@@ -2446,6 +2474,52 @@ private fun RadioAndEnergySettingsTab(
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun SettingsAdBannerCard() {
+    val isPreview = LocalInspectionMode.current
+    Card(
+        colors = CardDefaults.cardColors(containerColor = TgSurfaceCard),
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp, horizontal = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "Підтримка проєкту",
+                color = TgTextSecondary,
+                fontSize = 11.sp
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            if (isPreview) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .background(TgSurfaceHeader, RoundedCornerShape(8.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("AdMob Banner (320×50)", color = TgTextSecondary, fontSize = 11.sp)
+                }
+            } else {
+                AndroidView(
+                    modifier = Modifier.fillMaxWidth(),
+                    factory = { ctx ->
+                        AdView(ctx).apply {
+                            setAdSize(AdSize.BANNER)
+                            adUnitId = "ca-app-pub-2536889994933628/3582830705"
+                            runCatching { loadAd(AdRequest.Builder().build()) }
+                        }
+                    }
+                )
+            }
+        }
     }
 }
 
@@ -2514,12 +2588,11 @@ private fun isSameCalendarDay(t1: Long, t2: Long): Boolean {
 
 private fun formatDateDivider(timestamp: Long): String {
     val now = Calendar.getInstance()
+    val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
     val target = Calendar.getInstance().apply { timeInMillis = timestamp }
-    val sameYear = now.get(Calendar.YEAR) == target.get(Calendar.YEAR)
-    val dayDiff = now.get(Calendar.DAY_OF_YEAR) - target.get(Calendar.DAY_OF_YEAR)
     return when {
-        sameYear && dayDiff == 0 -> "Сьогодні"
-        sameYear && dayDiff == 1 -> "Вчора"
+        isSameCalendarDay(now.timeInMillis, target.timeInMillis) -> "Сьогодні"
+        isSameCalendarDay(yesterday.timeInMillis, target.timeInMillis) -> "Вчора"
         else -> SimpleDateFormat("d MMMM", Locale.getDefault()).format(Date(timestamp))
     }
 }
